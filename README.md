@@ -46,6 +46,12 @@ The [sensitivity validation run](https://github.com/LeonardLeo/facial_detection/
 
 Both stricter settings retained the face detection and eliminated the false detections on this sample. The default setting is kept unchanged because these two images are insufficient to establish a general-purpose threshold. Use `--min-neighbors 8` or `--min-neighbors 12` to explore stricter detection on your own images.
 
+## Labelled patch benchmark
+
+The [scikit-image LFW subset](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.lfw_subset) provides 200 labelled greyscale patches (100 face and 100 non-face). The original 25 × 25 patches are enlarged to 100 × 100 pixels before detection. A fixed, stratified 100-patch development partition selects the minimum-neighbour setting from 3, 5, 8 and 12 by accuracy, breaking ties in favour of specificity. The remaining 100 patches are evaluated once with that setting. Run `python benchmark.py` to reproduce the confusion counts, precision, recall, specificity and runtime.
+
+This evaluates image-level face presence on cropped patches, not bounding-box localisation accuracy in unconstrained scenes. The pretrained cascade's training overlap with the benchmark is unknown. No face identities or raw benchmark images are exported.
+
 ## Attribution
 
 The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.
