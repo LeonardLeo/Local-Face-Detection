@@ -1,0 +1,41 @@
+# Local Face Detection
+
+Face detection identifies image regions that may contain a face. It does not determine who appears in an image. This project provides a local command-line tool for detecting frontal faces in still images, returning bounding boxes and an annotated copy.
+
+## Approach
+
+The implementation uses OpenCV's supplied pretrained frontal-face Haar cascade. Images are converted to greyscale, resized when necessary to limit computation, and histogram-equalised before detection. Detected coordinates are mapped back to the original resolution and overlapping boxes are suppressed using intersection-over-union (IoU).
+
+The detector exposes the minimum face size and minimum neighbour count. These parameters affect sensitivity and false detections; changing them does not guarantee better accuracy.
+
+No face identities, embeddings, tracking, recognition or demographic inference are produced. The tool runs locally and does not transmit input images.
+
+## Run
+
+Use Python 3.11 in a virtual environment.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+python detect.py --input /path/to/image.jpg --output results
+```
+
+The output directory contains `annotated.png` and `detections.json`, recording image dimensions, detection count and boxes in pixel coordinates. Use only images you are authorised to process.
+
+## Demonstration and validation
+
+```bash
+python demo.py
+```
+
+The demonstration uses the public sample images provided by scikit-image: an image containing a face and a photograph of coins. The automated tests cover overlap suppression, invalid inputs, annotation, a known face region, a blank negative control and the file-based workflow. These checks demonstrate functionality on selected inputs; they are not a general face-detection benchmark. The project does not report detection accuracy without an independently annotated evaluation set.
+
+## Attribution
+
+The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.
+
+The standalone tool uses a different implementation based on [OpenCV](https://opencv.org/) and its bundled pretrained cascade. Sample images come from [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html). The project does not claim authorship of the pretrained model or the reference images.
+
+## Limitations
+
+The cascade primarily detects frontal faces and may fail under unusual poses, occlusion, poor lighting or small face sizes. False detections are possible. The sample checks cannot establish performance across populations or imaging conditions. This is a local demonstration, not a production surveillance or identity-verification system.
