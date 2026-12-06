@@ -36,6 +36,16 @@ In the [initial validation run](https://github.com/LeonardLeo/facial_detection/a
 
 Run `python sensitivity.py` to compare minimum-neighbour settings of 5, 8 and 12 on those same two images. Each setting produces annotated images and a JSON report. The two examples are exploratory controls, not independent evidence of the best general-purpose setting.
 
+The [sensitivity validation run](https://github.com/LeonardLeo/facial_detection/actions/runs/47682324491) returned the following counts:
+
+| Minimum neighbours | Known face located | False detections on coins |
+| ---: | --- | ---: |
+| 5 | Yes | 3 |
+| 8 | Yes | 0 |
+| 12 | Yes | 0 |
+
+Both stricter settings retained the face detection and eliminated the false detections on this sample. The default setting is kept unchanged because these two images are insufficient to establish a general-purpose threshold. Use `--min-neighbors 8` or `--min-neighbors 12` to explore stricter detection on your own images.
+
 ## Attribution
 
 The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.
