@@ -73,6 +73,19 @@ Run `python localisation.py` to evaluate bounding-box matching at IoU ≥ 0.5, u
 
 These correlated transformations test behaviour under controlled changes to a known scene. They are not independently annotated images, and the manual reference is approximate. The JSON output records per-case match counts and IoU values.
 
+### Observed localisation results
+
+| Controlled case | Matched reference boxes | False positives | Matched IoU |
+| --- | ---: | ---: | ---: |
+| Original image | 1 | 0 | 0.655 |
+| Horizontal flip | 1 | 0 | 0.743 |
+| Half resolution | 1 | 0 | 0.851 |
+| Reduced brightness | 1 | 0 | 0.655 |
+| Coins | 0 | 3 | Not applicable |
+| Blank image | 0 | 0 | Not applicable |
+
+The [recorded localisation run](https://github.com/LeonardLeo/facial_detection/actions/runs/47698166153) passed ten tests. All four positive cases met the specified overlap threshold against the approximate manual reference; the coins negative control still produced three false detections. These results complement the 100-patch held-out presence evaluation, rather than replacing an independent scene-level detection benchmark.
+
 ## Attribution
 
 The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.
