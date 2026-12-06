@@ -52,6 +52,21 @@ The [scikit-image LFW subset](https://scikit-image.org/docs/stable/api/skimage.d
 
 This evaluates image-level face presence on cropped patches, not bounding-box localisation accuracy in unconstrained scenes. The pretrained cascade's training overlap with the benchmark is unknown. No face identities or raw benchmark images are exported.
 
+### Benchmark results
+
+| Minimum neighbours | Development accuracy | Face recall | Non-face specificity |
+| ---: | ---: | ---: | ---: |
+| 3 | 95% | 90% | 100% |
+| 5 | 95% | 90% | 100% |
+| 8 | 90% | 80% | 100% |
+| 12 | 87% | 74% | 100% |
+
+The selected setting of 5 neighbours achieved 87% accuracy on the 100-patch evaluation partition: 37 of 50 face patches were detected and all 50 non-face patches were correctly rejected. Face recall was 74%, specificity was 100%, and F1 was 85.06%.
+
+![Development setting comparison and held-out error counts](docs/patch-benchmark.svg)
+
+The [recorded workflow](https://github.com/LeonardLeo/facial_detection/actions/runs/47697811808) passed seven automated tests and ran the demonstration, sensitivity comparison and benchmark. The gap between development and evaluation recall illustrates the uncertainty associated with a small dataset. The zero false positives in 50 cropped non-face patches do not contradict the three false detections observed in the larger coins image: these are different image conditions.
+
 ## Attribution
 
 The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.
