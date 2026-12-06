@@ -18,6 +18,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python demo.py
+      - run: python sensitivity.py
       - uses: actions/upload-artifact@v4
         with:
           name: demonstration

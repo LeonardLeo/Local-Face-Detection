@@ -30,6 +30,12 @@ python demo.py
 
 The demonstration uses the public sample images provided by scikit-image: an image containing a face and a photograph of coins. The automated tests cover overlap suppression, invalid inputs, annotation, a known face region, a blank negative control and the file-based workflow. These checks demonstrate functionality on selected inputs; they are not a general face-detection benchmark. The project does not report detection accuracy without an independently annotated evaluation set.
 
+### Observed behaviour
+
+In the [initial validation run](https://github.com/LeonardLeo/facial_detection/actions/runs/47682131407), five functional tests passed. At the default settings the detector returned one bounding box in the face sample and three false detections in the photograph of coins. This illustrates why successful face localisation alone does not establish reliability.
+
+Run `python sensitivity.py` to compare minimum-neighbour settings of 5, 8 and 12 on those same two images. Each setting produces annotated images and a JSON report. The two examples are exploratory controls, not independent evidence of the best general-purpose setting.
+
 ## Attribution
 
 The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.
