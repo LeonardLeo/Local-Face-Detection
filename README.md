@@ -67,6 +67,12 @@ The selected setting of 5 neighbours achieved 87% accuracy on the 100-patch eval
 
 The [recorded workflow](https://github.com/LeonardLeo/facial_detection/actions/runs/47697811808) passed seven automated tests and ran the demonstration, sensitivity comparison and benchmark. The gap between development and evaluation recall illustrates the uncertainty associated with a small dataset. The zero false positives in 50 cropped non-face patches do not contradict the three false detections observed in the larger coins image: these are different image conditions.
 
+## Localisation stress checks
+
+Run `python localisation.py` to evaluate bounding-box matching at IoU ≥ 0.5, using one approximate manual reference box on the public sample and coordinate-consistent horizontal flip, half-resolution and reduced-brightness transformations. The coins and blank images are negative controls. Duplicate boxes cannot match the same reference twice; unmatched predictions and references count as false positives and false negatives respectively.
+
+These correlated transformations test behaviour under controlled changes to a known scene. They are not independently annotated images, and the manual reference is approximate. The JSON output records per-case match counts and IoU values.
+
 ## Attribution
 
 The historical notebook in `Face Detection/` closely follows Jake VanderPlas's [Application: A Face Detection Pipeline](https://jakevdp.github.io/PythonDataScienceHandbook/05.14-image-features.html), from the *Python Data Science Handbook*. It is retained as a learning reference, not claimed as an independently developed method.

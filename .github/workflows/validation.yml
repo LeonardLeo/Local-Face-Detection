@@ -21,6 +21,7 @@ jobs:
       - run: python demo.py
       - run: python sensitivity.py
       - run: python benchmark.py
+      - run: python localisation.py
       - uses: actions/upload-artifact@v4
         with:
           name: demonstration
