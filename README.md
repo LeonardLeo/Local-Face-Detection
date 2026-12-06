@@ -15,7 +15,7 @@ No face identities, embeddings, tracking, recognition or demographic inference a
 Use Python 3.11 in a virtual environment.
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c requirements-lock.txt
 python -m pytest -q
 python detect.py --input /path/to/image.jpg --output results
 ```
