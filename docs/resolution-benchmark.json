@@ -1,0 +1,481 @@
+{
+  "method": "Five timed calls after one warm-up; OpenCV single thread; detector construction excluded.",
+  "opencv": "4.14.0",
+  "reference": "Approximate manual face box; coins negative control; correlated settings, not independent scenes.",
+  "rows": [
+    {
+      "max_side": 128,
+      "neighbors": 3,
+      "sample": "face",
+      "median_ms": 9.882,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.8193939393939393
+      ]
+    },
+    {
+      "max_side": 128,
+      "neighbors": 3,
+      "sample": "coins",
+      "median_ms": 6.757,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 128,
+      "neighbors": 5,
+      "sample": "face",
+      "median_ms": 9.839,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "matched_ious": []
+    },
+    {
+      "max_side": 128,
+      "neighbors": 5,
+      "sample": "coins",
+      "median_ms": 6.769,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 128,
+      "neighbors": 8,
+      "sample": "face",
+      "median_ms": 9.839,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "matched_ious": []
+    },
+    {
+      "max_side": 128,
+      "neighbors": 8,
+      "sample": "coins",
+      "median_ms": 6.75,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 128,
+      "neighbors": 12,
+      "sample": "face",
+      "median_ms": 9.832,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "matched_ious": []
+    },
+    {
+      "max_side": 128,
+      "neighbors": 12,
+      "sample": "coins",
+      "median_ms": 6.75,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 192,
+      "neighbors": 3,
+      "sample": "face",
+      "median_ms": 26.896,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 192,
+      "neighbors": 3,
+      "sample": "coins",
+      "median_ms": 19.095,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 192,
+      "neighbors": 5,
+      "sample": "face",
+      "median_ms": 26.869,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 192,
+      "neighbors": 5,
+      "sample": "coins",
+      "median_ms": 18.902,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 192,
+      "neighbors": 8,
+      "sample": "face",
+      "median_ms": 26.729,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 192,
+      "neighbors": 8,
+      "sample": "coins",
+      "median_ms": 18.833,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 192,
+      "neighbors": 12,
+      "sample": "face",
+      "median_ms": 26.783,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 192,
+      "neighbors": 12,
+      "sample": "coins",
+      "median_ms": 18.832,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 256,
+      "neighbors": 3,
+      "sample": "face",
+      "median_ms": 49.736,
+      "detections": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "matched_ious": [
+        0.8512121212121212
+      ]
+    },
+    {
+      "max_side": 256,
+      "neighbors": 3,
+      "sample": "coins",
+      "median_ms": 35.241,
+      "detections": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 256,
+      "neighbors": 5,
+      "sample": "face",
+      "median_ms": 49.603,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.8512121212121212
+      ]
+    },
+    {
+      "max_side": 256,
+      "neighbors": 5,
+      "sample": "coins",
+      "median_ms": 35.174,
+      "detections": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 256,
+      "neighbors": 8,
+      "sample": "face",
+      "median_ms": 49.637,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.8512121212121212
+      ]
+    },
+    {
+      "max_side": 256,
+      "neighbors": 8,
+      "sample": "coins",
+      "median_ms": 35.137,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 256,
+      "neighbors": 12,
+      "sample": "face",
+      "median_ms": 49.588,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.8512121212121212
+      ]
+    },
+    {
+      "max_side": 256,
+      "neighbors": 12,
+      "sample": "coins",
+      "median_ms": 35.132,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 384,
+      "neighbors": 3,
+      "sample": "face",
+      "median_ms": 110.456,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.7201515151515151
+      ]
+    },
+    {
+      "max_side": 384,
+      "neighbors": 3,
+      "sample": "coins",
+      "median_ms": 62.756,
+      "detections": 5,
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 384,
+      "neighbors": 5,
+      "sample": "face",
+      "median_ms": 110.368,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.7201515151515151
+      ]
+    },
+    {
+      "max_side": 384,
+      "neighbors": 5,
+      "sample": "coins",
+      "median_ms": 62.652,
+      "detections": 3,
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 384,
+      "neighbors": 8,
+      "sample": "face",
+      "median_ms": 110.551,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.7201515151515151
+      ]
+    },
+    {
+      "max_side": 384,
+      "neighbors": 8,
+      "sample": "coins",
+      "median_ms": 62.592,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 384,
+      "neighbors": 12,
+      "sample": "face",
+      "median_ms": 110.668,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.7201515151515151
+      ]
+    },
+    {
+      "max_side": 384,
+      "neighbors": 12,
+      "sample": "coins",
+      "median_ms": 62.814,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 512,
+      "neighbors": 3,
+      "sample": "face",
+      "median_ms": 141.599,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 512,
+      "neighbors": 3,
+      "sample": "coins",
+      "median_ms": 62.893,
+      "detections": 5,
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 512,
+      "neighbors": 5,
+      "sample": "face",
+      "median_ms": 141.891,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 512,
+      "neighbors": 5,
+      "sample": "coins",
+      "median_ms": 62.841,
+      "detections": 3,
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 512,
+      "neighbors": 8,
+      "sample": "face",
+      "median_ms": 141.838,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 512,
+      "neighbors": 8,
+      "sample": "coins",
+      "median_ms": 62.57,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    },
+    {
+      "max_side": 512,
+      "neighbors": 12,
+      "sample": "face",
+      "median_ms": 141.601,
+      "detections": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": [
+        0.6552272727272728
+      ]
+    },
+    {
+      "max_side": 512,
+      "neighbors": 12,
+      "sample": "coins",
+      "median_ms": 62.564,
+      "detections": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matched_ious": []
+    }
+  ]
+}

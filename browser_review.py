@@ -6,6 +6,13 @@ ROOT=Path(__file__).resolve().parent;out=ROOT/"demo-results";out.mkdir(exist_ok=
 # Use freshly recorded results for the browser test; do not overwrite a published benchmark.
 recorded=ROOT/"docs/resolution-benchmark.json";fresh=out/"resolution-benchmark.json"
 if not recorded.exists():shutil.copyfile(fresh,recorded)
+else:
+    saved=json.loads(recorded.read_text());new=json.loads(fresh.read_text())
+    assert saved["opencv"]==new["opencv"]
+    assert len(saved["rows"])==len(new["rows"])==40
+    for a,b in zip(saved["rows"],new["rows"]):
+        assert {k:v for k,v in a.items() if k!="median_ms"}=={k:v for k,v in b.items() if k!="median_ms"}
+    print("RECORDED_BENCHMARK_VERIFIED",flush=True)
 server=subprocess.Popen([sys.executable,"studio_server.py","--port","8765"],cwd=ROOT)
 try:
     for _ in range(80):
