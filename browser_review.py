@@ -17,8 +17,8 @@ try:
         def shot(name):
             assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth")
             page.screenshot(path=str(out/(name+".jpg")),type="jpeg",quality=86,full_page=True)
-        page.locator("#face").click();page.wait_for_function("!document.querySelector('#run').disabled")
-        page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
+        page.locator("#face").click();expect(page.locator("#imageName")).to_contain_text("Public face sample");expect(page.locator("#run")).to_be_enabled()
+        page.locator("#run").click();expect(page.locator("#status")).to_contain_text("Detection complete")
         assert int(page.locator("#count").inner_text())>=1
         page.locator(".region").first.click();assert page.locator(".region").first.get_attribute("aria-pressed")=="true"
         shot("inspection-desktop")
@@ -27,8 +27,8 @@ try:
         r=json.loads(Path(dl.value.path()).read_text());assert len(r["boxes"])>=1
         with page.expect_download() as dl:page.locator("#png").click()
         assert Path(dl.value.path()).read_bytes().startswith(b"\x89PNG")
-        page.locator("#coins").click();page.wait_for_function("!document.querySelector('#run').disabled")
-        page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
+        page.locator("#coins").click();expect(page.locator("#imageName")).to_contain_text("Coins");expect(page.locator("#run")).to_be_enabled()
+        page.locator("#run").click();expect(page.locator("#status")).to_contain_text("Detection complete")
         shot("negative-control")
         page.locator("#neighbors").fill("12");expect(page.locator("#count")).to_have_text("—")
         page.locator("#run").click();expect(page.locator("#status")).to_contain_text("Detection complete")
@@ -37,8 +37,8 @@ try:
         page.locator('[data-tab="bench"]').click();page.wait_for_selector(".bench-chart")
         page.select_option("#benchNeighbors","8");shot("benchmark-desktop")
         page.set_viewport_size({"width":390,"height":844});page.locator('[data-tab="inspect"]').click()
-        page.locator("#face").click();page.wait_for_function("!document.querySelector('#run').disabled")
-        page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
+        page.locator("#face").click();expect(page.locator("#imageName")).to_contain_text("Public face sample");expect(page.locator("#run")).to_be_enabled()
+        page.locator("#run").click();expect(page.locator("#status")).to_contain_text("Detection complete")
         page.locator('[data-pane="results"]').click();shot("inspection-mobile")
         page.locator("#upload").set_input_files({"name":"bad.png","mimeType":"image/png","buffer":b"invalid"})
         expect(page.locator("#status")).to_contain_text("Invalid or oversized image")
