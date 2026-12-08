@@ -25,3 +25,20 @@ def test_inspection_bounds():
 def test_blank():
     r=inspect(np.zeros((256,256,3),np.uint8),configuration({}))
     assert r["boxes"]==[]
+
+def test_exif_orientation():
+    im=Image.new("RGB",(80,40))
+    exif=im.getexif();exif[274]=6
+    b=io.BytesIO();im.save(b,format="JPEG",exif=exif)
+    assert decode(b.getvalue()).shape==(80,40,3)
+
+def test_local_origin_guard():
+    from studio_server import Handler
+    from types import SimpleNamespace
+    h=object.__new__(Handler);h.server=SimpleNamespace(server_port=8765)
+    h.headers={"Host":"127.0.0.1:8765","Origin":"http://127.0.0.1:8765","Sec-Fetch-Site":"same-origin"}
+    assert h.allowed()
+    h.headers["Origin"]="https://example.com"
+    assert not h.allowed()
+    h.headers={"Host":"example.com"}
+    assert not h.allowed()
