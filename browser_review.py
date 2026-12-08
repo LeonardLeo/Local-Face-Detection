@@ -1,0 +1,45 @@
+import base64,json,subprocess,sys,time,urllib.request,shutil
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parent;out=ROOT/"demo-results";out.mkdir(exist_ok=True)
+# Use freshly recorded results for the browser test; do not overwrite a published benchmark.
+recorded=ROOT/"docs/resolution-benchmark.json";fresh=out/"resolution-benchmark.json"
+if not recorded.exists():shutil.copyfile(fresh,recorded)
+server=subprocess.Popen([sys.executable,"studio_server.py","--port","8765"],cwd=ROOT)
+try:
+    for _ in range(80):
+        try:urllib.request.urlopen("http://127.0.0.1:8765/",timeout=.5).close();break
+        except OSError:time.sleep(.15)
+    with sync_playwright() as p:
+        browser=p.chromium.launch();page=browser.new_page(viewport={"width":1440,"height":1000})
+        errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto("http://127.0.0.1:8765/")
+        def shot(name):
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            page.screenshot(path=str(out/(name+".jpg")),type="jpeg",quality=86,full_page=True)
+        page.locator("#face").click();page.wait_for_function("!document.querySelector('#run').disabled")
+        page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
+        assert int(page.locator("#count").inner_text())>=1
+        page.locator(".region").first.click();assert page.locator(".region").first.get_attribute("aria-pressed")=="true"
+        shot("inspection-desktop")
+        page.locator("#overlay").click();assert page.locator("#overlay").get_attribute("aria-pressed")=="false";page.locator("#overlay").click()
+        with page.expect_download() as dl:page.locator("#json").click()
+        r=json.loads(Path(dl.value.path()).read_text());assert len(r["boxes"])>=1
+        with page.expect_download() as dl:page.locator("#png").click()
+        assert Path(dl.value.path()).read_bytes().startswith(b"\x89PNG")
+        page.locator("#coins").click();page.wait_for_function("!document.querySelector('#run').disabled")
+        page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
+        shot("negative-control")
+        page.locator('[data-tab="bench"]').click();page.wait_for_selector(".bench-chart")
+        page.select_option("#benchNeighbors","8");shot("benchmark-desktop")
+        page.set_viewport_size({"width":390,"height":844});page.locator('[data-tab="inspect"]').click()
+        page.locator("#face").click();page.wait_for_function("!document.querySelector('#run').disabled")
+        page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
+        page.locator('[data-pane="results"]').click();shot("inspection-mobile")
+        assert not errors,errors
+        browser.close()
+finally:server.terminate();server.wait(timeout=10)
+for f in sorted(out.glob("*.jpg")):
+    raw=base64.b64encode(f.read_bytes()).decode()
+    for i in range(0,len(raw),6000):print(f"SHOT_{f.stem}_{i//6000} "+raw[i:i+6000],flush=True)
+print("BROWSER_CHECKS_PASSED",flush=True)
