@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from PIL import Image,ImageOps
 from skimage import data
-from detect import FaceDetector,annotate
+from detect import FaceDetector
 
 ROOT=Path(__file__).resolve().parent
 MAX_BYTES=15*1024*1024

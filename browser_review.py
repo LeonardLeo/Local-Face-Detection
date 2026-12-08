@@ -1,6 +1,6 @@
 import base64,json,subprocess,sys,time,urllib.request,shutil
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parent;out=ROOT/"demo-results";out.mkdir(exist_ok=True)
 # Use freshly recorded results for the browser test; do not overwrite a published benchmark.
 recorded=ROOT/"docs/resolution-benchmark.json";fresh=out/"resolution-benchmark.json"
@@ -15,7 +15,7 @@ try:
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto("http://127.0.0.1:8765/")
         def shot(name):
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth")
             page.screenshot(path=str(out/(name+".jpg")),type="jpeg",quality=86,full_page=True)
         page.locator("#face").click();page.wait_for_function("!document.querySelector('#run').disabled")
         page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
@@ -30,12 +30,20 @@ try:
         page.locator("#coins").click();page.wait_for_function("!document.querySelector('#run').disabled")
         page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
         shot("negative-control")
+        page.locator("#neighbors").fill("12");expect(page.locator("#count")).to_have_text("—")
+        page.locator("#run").click();expect(page.locator("#status")).to_contain_text("Detection complete")
+        expect(page.locator("#count")).to_have_text("0")
+        page.locator("#reset").click()
         page.locator('[data-tab="bench"]').click();page.wait_for_selector(".bench-chart")
         page.select_option("#benchNeighbors","8");shot("benchmark-desktop")
         page.set_viewport_size({"width":390,"height":844});page.locator('[data-tab="inspect"]').click()
         page.locator("#face").click();page.wait_for_function("!document.querySelector('#run').disabled")
         page.locator("#run").click();page.wait_for_function("document.querySelector('#status').textContent.includes('complete')")
         page.locator('[data-pane="results"]').click();shot("inspection-mobile")
+        page.locator("#upload").set_input_files({"name":"bad.png","mimeType":"image/png","buffer":b"invalid"})
+        expect(page.locator("#status")).to_contain_text("Invalid or oversized image")
+        page.locator("#clear").click();expect(page.locator("#imageName")).to_have_text("No image")
+        expect(page.locator("#run")).to_be_disabled()
         assert not errors,errors
         browser.close()
 finally:server.terminate();server.wait(timeout=10)

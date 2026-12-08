@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s);let blob=null,img=null,result=null,selected
 const controls={neighbors:$("#neighbors"),scale:$("#scale"),size:$("#size"),resolution:$("#resolution")};
 function settings(){return {scale_factor:+controls.scale.value,min_neighbors:+controls.neighbors.value,min_size:+controls.size.value,max_side:+controls.resolution.value}}
 function outputs(){for(const [k,v] of Object.entries(controls))$("#"+k+"-val").textContent=k==="scale"?Number(v.value).toFixed(2):v.value+(["size","resolution"].includes(k)?" px":"")}
-function status(t,error=false){$("#status").textContent=t;$("#status").className=error?"error":""}
-function toggleBusy(v){busy=v;for(const id of ["upload","face","coins","reset","neighbors","scale","size","resolution"])$("#"+id).disabled=v;$("#run").disabled=v||!blob;$("#png").disabled=v||!result;$("#json").disabled=v||!result}
+function status(t,error=false){$("#status").textContent=t;$("#status").className=error?"error":"";$("#notice").textContent=t;$("#notice").className=error?"error":""}
+function toggleBusy(v){busy=v;for(const id of ["upload","open","face","coins","reset","neighbors","scale","size","resolution"])$("#"+id).disabled=v;$("#clear").disabled=v||!blob;$("#run").disabled=v||!blob;$("#png").disabled=v||!result;$("#json").disabled=v||!result}
 function clearResult(){result=null;selected=-1;$("#count").textContent="—";$("#runtime").textContent="—";$("#boxes").replaceChildren();$("#png").disabled=true;$("#json").disabled=true;draw()}
 async function request(path,b){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/octet-stream"},body:b});if(!r.ok){let j=await r.json();throw Error(j.error||"Processing failed")}return r}
 async function load(b,name){if(busy)return;toggleBusy(true);const token=++epoch;
@@ -12,7 +12,7 @@ async function load(b,name){if(busy)return;toggleBusy(true);const token=++epoch;
  const r=await request("/normalise",b);const normalized=await r.blob();const bitmap=await createImageBitmap(normalized);
  if(token!==epoch){bitmap.close();return}if(img)img.close();img=bitmap;blob=b;$("#imageName").textContent=name;$("#empty").hidden=true;$("#dimensions").textContent=img.width+" × "+img.height+" px";clearResult();status("Image ready. Run detection.");
  }catch(e){status(e.message,true)}finally{toggleBusy(false)}}
-async function sample(key,name){if(busy)return;try{const r=await fetch("/sample/"+key);if(!r.ok)throw Error("Sample unavailable");await load(await r.blob(),name)}catch(e){status(e.message,true)}}
+async function sample(key,name){if(busy)return;toggleBusy(true);try{const r=await fetch("/sample/"+key);if(!r.ok)throw Error("Sample unavailable");const b=await r.blob();toggleBusy(false);await load(b,name)}catch(e){toggleBusy(false);status(e.message,true)}}
 function draw(target=$("#canvas"),force=false){if(!img)return;target.width=img.width;target.height=img.height;const c=target.getContext("2d");c.drawImage(img,0,0);if(!result||(!visible&&!force))return;
  const thickness=Math.max(2,Math.round(Math.max(img.width,img.height)/260));
  result.boxes.forEach((b,i)=>{c.strokeStyle=i===selected&&!force?"#fff0ae":"#e5ad6b";c.lineWidth=thickness;c.strokeRect(b.x,b.y,b.width,b.height);c.font="bold "+Math.max(12,thickness*5)+"px sans-serif";c.fillStyle="#15171c";c.fillRect(b.x,Math.max(0,b.y-thickness*8),thickness*14,thickness*8);c.fillStyle="#ffdda9";c.fillText(String(i+1).padStart(2,"0"),b.x+thickness,Math.max(thickness*6,b.y-thickness*2))});
@@ -22,6 +22,8 @@ function showResult(){const r=result;$("#count").textContent=r.boxes.length;$("#
  r.boxes.forEach((b,i)=>{const button=document.createElement("button");button.className="region";button.dataset.region=i;button.setAttribute("aria-pressed",String(i===selected));button.textContent="Region "+String(i+1).padStart(2,"0")+" ";const small=document.createElement("small");small.textContent=b.x+", "+b.y+" · "+b.width+" × "+b.height;button.append(small);button.onclick=()=>{selected=i;list.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.region===i)));draw()};list.append(button)});
  if(!r.boxes.length){const p=document.createElement("p");p.className="note";p.textContent="No candidate regions at these settings.";list.append(p)}$("#boxes").replaceChildren(list);draw()}
 $("#run").onclick=async()=>{if(!blob||busy)return;toggleBusy(true);clearResult();status("Detecting…");try{const r=await request("/detect?"+new URLSearchParams(settings()),blob);result=await r.json();showResult();status("Detection complete. Review candidate regions.")}catch(e){status(e.message,true)}finally{toggleBusy(false)}};
+$("#open").onclick=()=>$("#upload").click();
+$("#clear").onclick=()=>{if(busy)return;epoch++;if(img)img.close();img=null;blob=null;clearResult();$("#canvas").removeAttribute("width");$("#canvas").removeAttribute("height");$("#empty").hidden=false;$("#imageName").textContent="No image";$("#dimensions").textContent="—";status("Choose an image to begin.");toggleBusy(false)};
 $("#upload").onchange=e=>{const f=e.target.files[0];if(f)load(f,f.name);e.target.value=""};
 $("#face").onclick=()=>sample("face","Public face sample · scikit-image");$("#coins").onclick=()=>sample("coins","Coins · negative control");
 for(const v of Object.values(controls))v.oninput=()=>{outputs();if(result){clearResult();status("Settings changed. Run detection again.")}};
